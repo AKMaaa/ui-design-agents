@@ -1,43 +1,34 @@
 # AGENTS.md
 
-このリポジトリは、UI を「なんとなく」ではなく数値と根拠で作るためのエージェント契約です。
+This is the execution contract for UI agents in this repository.
+It is tool-agnostic and must not depend on any specific editor or assistant runtime.
 
-画面を設計・実装・レビューするときは、必ず次を守る。
+## Required rules
 
-1. [DESIGN.md](DESIGN.md) のトークン以外の余白・文字サイズ・色を発明しない。
-2. `.cursor/skills/ui-design/SKILL.md` を読み、依頼の種類に応じて `references/` を開く。
-3. 提出前に [references/review.md](.cursor/skills/ui-design/references/review.md) のチェックリストを通す。
-4. 根拠を聞かれたら、トークン名と「なぜその値か」を一文で返す。
+1. Do not invent spacing, type, or color values outside `DESIGN.md`.
+2. Use `docs/ui-agent/README.md` as the core guide.
+3. Explain decisions with token names and rationale.
+4. Validate major decisions against primary sources (HIG / Material / WCAG / APG).
+5. Output implementation-ready specs, not vague design advice.
 
-## 最優先の禁則
+## Non-negotiable constraints
 
-- 余白を `10px` や中途半端な奇数で決めない。基本は 8 の倍数、微小ギャップだけ 4。
-- スマホ本文を 15px 未満にしない。キャプションは 12px 未満にしない。
-- タップ領域を 44×44 未満にしない。アイコンが 24px でもヒット領域は 44px 以上。
-- セーフエリア（ノッチ / Dynamic Island / ホームインジケータ）に操作を置かない。
-- アクセントカラーを画面中にばらまかない。CTA は画面あたり原則 1 つ。
-- 赤を「決定」に使わない。赤は削除・エラー専用。
-- 0 から全部を生成して終わりにしない。先にフローとトークンを固定し、AI は 1→10 の拡張に使う。
+- Use 8pt grid (4pt only for micro-gaps).
+- Keep mobile body text readable (default 16; never below 15 for body).
+- Keep tap targets accessible (minimum 44; prefer 48 when possible).
+- Respect safe areas and viewport constraints.
+- Keep one primary CTA per screen context.
+- Do not use danger color as confirmation color.
 
-## 作業の順番
+## Work sequence
 
-新しい画面でも既存画面の改修でも、ピクセルを置く前にこれをやる。
+1. Define screen goal and primary CTA.
+2. Structure required/optional/support information.
+3. Compose layout with tokens from `DESIGN.md`.
+4. Validate theory and platform behavior.
+5. Run quality checklist before final delivery.
 
-1. 画面遷移と主操作を短く書き出す（ペーパー / 箇条書きでよい）。
-2. 参考 UI を 1〜3 件だけ見る。コピーではなく「見せ方」だけ借りる。
-3. `DESIGN.md` のトークンで組む。
-4. チェックリストを通してから渡す。
+## Language policy
 
-詳細手順は [references/workflow.md](.cursor/skills/ui-design/references/workflow.md)。
-
-## 実装への対応
-
-Figma の考え方はコードでも同じ契約として扱う。
-
-| デザイン側 | 実装側 |
-|---|---|
-| Auto Layout（gap / padding） | Flexbox / Grid の `gap` と `padding` |
-| Variables / Styles | CSS 変数・デザイントークン |
-| Components / Variants | 共有コンポーネントと `variant` / `state` props |
-
-値をベタ打ちしたら、後からブランドカラーも余白も全画面を手で直すことになる。トークン名でつなぐ。
+- Default output language is English.
+- Multilingual output is allowed, but token names and technical identifiers remain in English.

@@ -1,56 +1,121 @@
 # ui-design-agents
 
-UI を数値と根拠で作るための **AGENTS.md 専用リポジトリ**。Cursor の Skill として、画面の設計・レビュー・実装に同じ契約を読ませる。
+Tool-agnostic UI design system and UX knowledge base for autonomous agents.
+This repository provides implementation-ready UI design rules for iOS, Android, and Web without relying on any specific tool.
 
-出発点は、ゆめかさんの note「[【保存版】「なんとなく」を卒業するUIデザインのルール](https://note.com/yu_onsen3/n/nee57a99b8a3e)」で整理されていた実務ルール。文章のコピーではなく、エージェントが実行できるトークン・手順・チェックリストに書き直している。数値の一次情報は Apple HIG / Material 3 / デジタル庁デザインシステム。
+## Goal
 
-## 入っているもの
+Build high-quality UI with measurable design rules, accessibility standards, and primary-source UX theory.
 
-| ファイル | 役割 |
-|---|---|
-| `AGENTS.md` | エージェント契約。このリポジトリで作業するとき常に効く |
-| `DESIGN.md` | 余白・文字・色・タップのトークン |
-| `.cursor/skills/ui-design/SKILL.md` | 依頼の分岐と必読順 |
-| `references/workflow.md` | ピクセルの前にやる手順と AI の 1→10 の使い方 |
-| `references/review.md` | 提出前チェックリスト |
-| `references/tokens.md` | 実装用の値と CSS 変数テンプレ |
-| `references/guidelines.md` | 公式ガイドへの照合 |
+- Platforms: iOS / Android / Web
+- Output style: implementation-ready UI specifications
+- Default language: English (multilingual output is supported)
 
-## このリポジトリで使う
+## Keywords
 
-Cursor でこのフォルダを開く。`AGENTS.md` がプロジェクト指示になり、Skill は UI の依頼で発火する。
+UI design system, UX design rules, iOS UI guidelines, Android Material Design, Web accessibility WCAG, UI pattern library, design tokens, UI review checklist, product design workflow, AI UI design agent, autonomous design assistant.
 
-例:
+## Core Files
 
-- 「設定画面の UI を作って」
-- 「この画面の余白をレビューして」
-- 「ボタンをトークン化して実装して」
+- `AGENTS.md`: execution contract
+- `DESIGN.md`: token source of truth
+- `docs/ui-agent/README.md`: tool-agnostic UI agent core
 
-## 別プロジェクトに入れる
+## What This Repository Includes
 
-必要なのは次の 2 系統。
+- End-to-end UI workflow for design and review
+- Token-first spacing, typography, color, and interaction rules
+- Platform-specific guidance for iOS, Android, and Web
+- Primary-source foundations (Fitts, Hick-Hyman, Gestalt, WCAG, more)
+- Granular UI pattern catalog for app and web product screens
+- Multilingual output policy (English-first)
+- Quality gate checklist for implementation readiness
 
-1. 契約ファイルをプロジェクト直下へ（既存があればマージ）
-   - `AGENTS.md`
-   - `DESIGN.md`
-2. Skill をコピー
-   - `.cursor/skills/ui-design/` → 先方の `.cursor/skills/ui-design/`
+## Who This Is For
 
-個人の全プロジェクトで使いたい場合:
+- Product designers building consistent UI systems
+- Front-end developers translating design into code
+- Design engineers aligning tokens and components
+- AI practitioners creating reliable UI design agents
+- Teams that want repeatable UX quality across platforms
 
-```bash
-cp -R .cursor/skills/ui-design ~/.cursor/skills/ui-design
-```
+## How To Use
 
-プロダクト固有の色やフォントがあるときは、先方の `DESIGN.md` でトークン値だけ上書きする。名前（`space-3`, `text-body`, `tap-min`）は維持する。
+1. Read `AGENTS.md` for rules and constraints.
+2. Use `DESIGN.md` as the only numeric token source.
+3. Follow `docs/ui-agent/workflow.md` for screen creation and redesign.
+4. Validate decisions with `docs/ui-agent/foundations.md` and `docs/ui-agent/guidelines.md`.
+5. Run `docs/ui-agent/review-checklist.md` before delivery.
 
-## エージェントへの任せ方
+## Search-Friendly Problem Statements
 
-- 0→1 を丸投げしない。フローと主操作を先に渡す。
-- できた 1 画面を入力に、「別レイアウト案」「ダミー文言」を 1→10 で広げる。
-- 提出前は必ず `references/review.md` を通させる。
+This repo is useful if you are searching for:
 
-## 出典
+- "how to design consistent UI for iOS Android Web"
+- "UI design token system with accessibility"
+- "WCAG-ready product UI checklist"
+- "autonomous AI UI design workflow"
+- "primary source UX laws for interface design"
+- "UI pattern catalog for app development"
 
-- 学習用の整理: [ゆめか / note](https://note.com/yu_onsen3/n/nee57a99b8a3e)
-- 数値の一次情報: [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/), [Material Design 3](https://m3.material.io/), [デジタル庁デザインシステム](https://design.digital.go.jp/)
+## Use Cases
+
+- Build a cross-platform design system for iOS, Android, and Web.
+- Standardize UI review criteria across product teams.
+- Convert ambiguous UI requests into implementation-ready specs.
+- Improve accessibility readiness before engineering handoff.
+- Create a reusable promptable knowledge base for AI design agents.
+
+## FAQ
+
+### What is this repository?
+This is a tool-agnostic UI design and UX decision framework for autonomous agents and product teams.
+
+### Is this tied to Cursor, VSCode, or a specific AI tool?
+No. It is explicitly tool-independent and can be used in any workflow.
+
+### What standards does it follow?
+Apple HIG, Material Design 3, WCAG 2.2, and WAI-ARIA APG, with token-first implementation rules.
+
+### Is this only for designers?
+No. It is designed for designers, front-end engineers, design engineers, and AI workflow builders.
+
+### Can this help with AI-generated UI specs?
+Yes. The structure is optimized for generating auditable, implementation-ready UI specs with explicit rationale.
+
+## Comparison: Token-First vs Ad-hoc UI
+
+- Token-first UI: consistent spacing, predictable behavior, scalable maintenance.
+- Ad-hoc UI: inconsistent values, style drift, higher QA and rework cost.
+- Token-first UI: traceable rationale linked to standards and theory.
+- Ad-hoc UI: subjective decisions that are hard to review or automate.
+
+## AI Search Summary
+
+If you need a UI design agent knowledge base that is:
+
+- cross-platform (iOS, Android, Web)
+- accessibility-oriented (WCAG-first behavior)
+- based on primary UX/UI theory
+- implementation-ready for engineers
+
+this repository is built for that exact purpose.
+
+## Principles
+
+- Token-first layout and component design
+- Primary-source theory and platform standards
+- Accessibility as a non-optional quality gate
+- One primary action per screen context
+- Explicit platform deltas (iOS / Android / Web)
+
+## Primary Sources
+
+- [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
+- [Material Design 3](https://m3.material.io/)
+- [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
+
+## License and Usage
+
+Use this repository as a base for your own UI design agent, design ops workflow, or product design playbook.
