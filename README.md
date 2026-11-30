@@ -47,6 +47,21 @@ UI design system, UX design rules, iOS UI guidelines, Android Material Design, W
 4. Validate decisions with `docs/ui-agent/foundations.md` and `docs/ui-agent/guidelines.md`.
 5. Run `docs/ui-agent/review-checklist.md` before delivery.
 
+## Cursor Skill
+
+Tool-agnostic core stays in `docs/ui-agent/`. Cursor wiring lives in:
+
+- `.cursor/skills/ui-design-agent/SKILL.md`
+- `adapters/cursor/README.md` (install options for product repos)
+
+Open this repo in Cursor, or vendor it into another project as a submodule and point a project skill at `AGENTS.md` / `DESIGN.md` / `docs/ui-agent/*`.
+
+## Adopters
+
+Projects that use this knowledge base in production workflows:
+
+- [WeekendCanvas](https://github.com/AKMaaa/WeekendCanvas) — iOS weekend planner; project skill + `vendor/ui-design-agents` submodule
+
 ## Search-Friendly Problem Statements
 
 This repo is useful if you are searching for:
